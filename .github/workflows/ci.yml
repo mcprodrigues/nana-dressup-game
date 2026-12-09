@@ -41,6 +41,8 @@ jobs:
           testMode: editmode
           # 6000.3.x images exist only for image version 4 (the action defaults to 3).
           containerRegistryImageVersion: '4'
+          # Pinned: resolving "latest" calls the GitHub API, which returned 403 on the runner.
+          cliVersion: v0.1.77
           coverageEnabled: false
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           checkName: EditMode test results
