@@ -1,0 +1,7 @@
+{
+    "name": "NanaDressup.Core",
+    "rootNamespace": "NanaDressup.Core",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}
