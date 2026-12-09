@@ -45,7 +45,8 @@ Run EditMode tests headless:
 - Every new rule and every bug fix ships with a test.
 - PlayMode: one smoke test that loads the main scene without errors.
 - No coverage percentage gate; the rule-per-test discipline is the standard.
-- All tests must pass locally and in CI before a PR is opened.
+- All tests must pass locally before a PR is opened, and in CI once P-3 is
+  resolved.
 
 ## Repository layout
 
@@ -99,7 +100,9 @@ private fields `_camelCase`, one public type per file.
   `feat(#4 - wardrobe): equip garment by slot`.
 - PR body: what was done, how to test (test names), `Issue: #N`; flag any
   choice made without approval.
-- CI runs EditMode tests on every PR to `dev` and must pass.
+- CI runs EditMode tests on every PR to `dev` and must pass. Until P-3 is
+  resolved the workflow runs only on manual dispatch, and the EditMode suite
+  is run locally before each PR.
 - The maintainer approves decisions and performs every merge.
 
 ## Engineering principles
@@ -146,3 +149,7 @@ private fields `_camelCase`, one public type per file.
 - ~~P-1~~ Resolved: Unity 6000.3.30f1 (6.3 LTS), pinned in `ProjectSettings/ProjectVersion.txt`.
 - P-2: Confirm Git LFS patterns (`*.aseprite`, `*.png`, `*.wav`, `*.ogg`)
   with the first assets.
+- P-3: CI license activation. The Hub `.ulf` is machine-bound and the Unity
+  account login was rejected (social login or 2FA). Fix with a password-based
+  Unity ID without 2FA (ideally a CI-only account), then restore the
+  `pull_request` trigger and make the check required on `dev` and `main`.
